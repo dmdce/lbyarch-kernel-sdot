@@ -178,5 +178,5 @@ To run the program:
 
 ## Authors
 
-Darryl Matthew Esguerra | S30D
-Rozette Dominique Policarpio | S30D
+* Darryl Matthew Esguerra | S30D
+* Rozette Dominique Policarpio | S30D
