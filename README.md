@@ -19,9 +19,9 @@ A dot product kernel implemented in **C** and **x86-64 assembly (NASM)** using s
 
 ## 1. How to Set Up x86-64-to-C Projects in Microsoft Visual Studio
 
-### Step 1. Prepare an asm and C file (Done)
+### Step 1. Prepare an asm and C file
 
-1. Make the repo a Microsoft Visual Studio project.
+1. Make the repo a Microsoft Visual Studio project. If the project is already created, open the [sln file](vs-lbyarch-kernel-sdot.sln) from the repo.
 2. Have the `.asm` file and the `.c` file ready (e.g., `asm-sdot.asm` and `c-sdot.c` in the `src` folder).
 
 ---
