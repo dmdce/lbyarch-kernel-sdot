@@ -1,11 +1,20 @@
-; TEMPLATE ONLY
 section .text
-bits 64
-default rel
+global s_sdotfunc
 
-global asmhello
+s_sdotfunc:
+	xorps xmm0, xmm0
+	xor r9d, r9d
 
-asmhello:
-	add rdx, r8     ; rdx - 2nd param, r8 - 3rd param
-	mov [rcx], rdx    ; rcx - 1st param
+.loop:
+	movss xmm1, [rcx + r9 * 4]
+	movss xmm2, [rdx + r9 * 4]
+
+	mulss xmm1, xmm2
+	addss xmm0, xmm1
+
+	inc r9d
+	cmp r8d, r9d
+	jg .loop
+
+.done:
 	ret
