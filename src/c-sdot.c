@@ -22,7 +22,7 @@ float *get_array(int n) {
 	float *arr = (float*)calloc((size_t)n, sizeof(float));
 
 	for (int i = 0; i < n; i++) {
-		arr[i] = ((float)rand() / (float)RAND_MAX) * 20.0 - 10.0;
+		arr[i] = ((float)rand() / (float)RAND_MAX) * 10.0 - 5.0;
 		// printf("arr[%d] = %f \n", i, arr[i]);
 	}
 
@@ -41,6 +41,8 @@ float calculateAverage(float *arr, int n) {
 }
 
 int main() {
+	// srand((unsigned)time(NULL)); // Unseeded randomization
+
 	clock_t start, end;
 	float c_sdot_time[iteration] = {0};
 	float s_sdot_time[iteration] = {0};
