@@ -8,7 +8,7 @@
 
 extern float s_sdotfunc(float *a, float *b, int n);
 
-float c_sdotfunc(float *a, float*b, int n) {
+float c_sdotfunc(float *a, float *b, int n) {
 	float sum = 0.0;
 
 	for (int i = 0; i < n; i++) {
@@ -48,17 +48,15 @@ int main() {
 	float ave_s_time;
 
 	int n[] = {pow(2, 20), pow(2, 24), pow(2, 28)};
+	size_t len = sizeof(n) / sizeof(n[0]);
 	float c_sdot[iteration] = {0};
 	float s_sdot[iteration] = {0};
-
-	size_t len = sizeof(n) / sizeof(n[0]);
 
 	for (int j = 0; j < len; j++) {
 		float* A = get_array(n[j]);
 		float* B = get_array(n[j]);
 
 		printf("Number of vectors: 2^%.0f\n", log2(n[j]));
-
 		printf("----------------------------------------------------------------------------------------------------------------------------\n");
 		printf("| %12s | %20.20s | %20.20s | %20.20s | %20.20s | %12s |\n", "Iteration #", "C Kernel Output", "C Kernel Time", "x86-64 Kernel Output", "x86-64 Kernel Time", "Equal?");
 
