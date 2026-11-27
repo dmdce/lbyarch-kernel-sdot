@@ -3,13 +3,17 @@
 #include <stdlib.h>
 #include <time.h>
 
+#define iteration 30
+
 extern float s_sdotfunc(float *a, float *b, int n);
 
 float c_sdotfunc(float *a, float*b, int n) {
 	float sum = 0.0;
+
 	for (int i = 0; i < n; i++) {
 		sum += a[i] * b[i];
 	}
+
 	return sum;
 }
 
@@ -18,42 +22,68 @@ float *get_array(int n) {
 
 	for (int i = 0; i < n; i++) {
 		arr[i] = ((float)rand() / (float)RAND_MAX) * 20.0 - 10.0;
-		//printf("number arr[%lld] = %f\n", i, arr[i]);
+		// printf("arr[%d] = %f \n", i, arr[i]);
 	}
 
 	return arr;
 }
 
+float calculateAverage(float *arr, int n) {
+	if (n <= 0) return 0;
+
+	float sum = 0;
+	for (int i = 0; i < n; i++) {
+		sum += arr[i];
+	}
+
+	return sum / n;
+}
+
 int main() {
 	clock_t start, end;
+	float c_sdot_time[iteration];
+	float s_sdot_time[iteration];
+	float ave_c_time;
+	float ave_s_time;
+
 	int n = pow(2,24);
-	float c_sdot_time;
-	float s_sdot_time;
 	float *A = get_array(n);
 	float *B = get_array(n);
-	float c_sdot = 0.0;
-	float s_sdot = 0.0;
+	float c_sdot[iteration];
+	float s_sdot[iteration];
 
-	//for (int i = 0; i < 30; i++) {
-	start = clock();
-	c_sdot = c_sdotfunc(A, B, n);
-	end = clock();
-	c_sdot_time = (float)(end - start) / CLOCKS_PER_SEC;
-	printf("The sum for c kernel is %f\n", c_sdot);
-	printf("Total time for c kernel is %f\n", c_sdot_time);
-	//}
+	printf("----------------------------------------------------------------------------------------------------------------------------\n");
+	printf("| %12s | %20.20s | %20.20s | %20.20s | %20.20s | %12s |\n", "Iteration #", "C Kernel Output", "C Kernel Time", "x86-64 Kernel Output", "x86-64 Kernel Time", "Equal?");
 
-	start = clock();
-	s_sdot = s_sdotfunc(A, B, n);
-	end = clock();
-	s_sdot_time = (float)(end - start) / CLOCKS_PER_SEC;
-	printf("The sum for x86-64 kernel is %f\n", s_sdot);
-	printf("Total time for x86-6 kernel is %f\n", s_sdot_time);
+	for (int i = 0; i < iteration; i++) {
+		printf("| %12d ", i + 1);
+		start = clock();
+		c_sdot[i] = c_sdotfunc(A, B, n);
+		end = clock();
+		c_sdot_time[i] = (float)(end - start) / CLOCKS_PER_SEC;
+		printf("| %20.4f ", c_sdot[i]);
+		printf("| %20.4f ", c_sdot_time[i]);
 
-	if (c_sdot == s_sdot)
-		printf("\nEQUAL BAYBEE!!\n");
-	else
-		printf("\nnot equal..!\n");
+		start = clock();
+		s_sdot[i] = s_sdotfunc(A, B, n);
+		end = clock();
+		s_sdot_time[i] = (float)(end - start) / CLOCKS_PER_SEC;
+		printf("| %20.4f ", s_sdot[i]);
+		printf("| %20.4f ", s_sdot_time[i]);
+
+		if (c_sdot[i] == s_sdot[i])
+			printf("| %12s |\n", "Yes");
+		else
+			printf("| %12s |\n", "! No");
+	}
+
+	printf("----------------------------------------------------------------------------------------------------------------------------\n");
+
+	ave_c_time = calculateAverage(c_sdot_time, iteration);
+	ave_s_time = calculateAverage(s_sdot_time, iteration);
+
+	printf("Average C Kernel Time: %.4f\n", ave_c_time);
+	printf("Average x86-64 Kernel Time: %.4f\n", ave_s_time);
 
 	free(A);
 	free(B);
