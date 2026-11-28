@@ -108,58 +108,89 @@ Store the result in memory location `sdot`. Display the result for all versions 
 
 ### 3.1 Comparative Execution Time and Short Analysis
 
-**Test machine specs:** `<CPU model / RAM / OS / Visual Studio version / NASM version>`
+#### Test machine specs
 
-**Number of runs per version:** `<at least 20>`
+|                           |                                                     |
+|---------------------------|-----------------------------------------------------|
+| **Processor**             | `AMD Ryzen 7 4800H with Radeon Graphics (2.90 GHz)` |
+| **RAM**                   | `16.0 GB (15.4 GB usable)`                          |
+| **OS**                    | `Windows 11`                                        |
+| **Visual Studio version** | `18.21.1`                                           |
+| **NASM version**          | `2.16.01`                                           |
 
-**Largest vector size supported:** `<2^30 / 2^29 / 2^28>`
+**Number of runs per version:** `30`
+
+**Largest vector size supported:** `2^28`
 
 #### Debug Mode
 
-| Vector size (n) | C kernel avg. time (`<unit>`) | x86-64 kernel avg. time (`<unit>`) | Correct? (C vs x86-64) |
-|-----------------|-------------------------------|------------------------------------|------------------------|
-| 2^20            | `<placeholder>`               | `<placeholder>`                    | `<Yes/No>`             |
-| 2^24            | `<placeholder>`               | `<placeholder>`                    | `<Yes/No>`             |
-| 2^30 (or 2^29 / 2^28) | `<placeholder>`         | `<placeholder>`                    | `<Yes/No>`             |
+| Vector size (n) | C kernel avg. time (`sec`) | x86-64 kernel avg. time (`sec`) | Correct? (C vs x86-64) |
+|-----------------|----------------------------|---------------------------------|------------------------|
+| 2^20            | `0.0026`                   | `0.0007`                        | `Yes`                  |
+| 2^24            | `0.0450`                   | `0.0132`                        | `Yes`                  |
+| 2^28            | `0.7152`                   | `0.2016`                        | `Yes`                  |
 
 #### Release Mode
 
-| Vector size (n) | C kernel avg. time (`<unit>`) | x86-64 kernel avg. time (`<unit>`) | Correct? (C vs x86-64) |
-|-----------------|-------------------------------|------------------------------------|------------------------|
-| 2^20            | `<placeholder>`               | `<placeholder>`                    | `<Yes/No>`             |
-| 2^24            | `<placeholder>`               | `<placeholder>`                    | `<Yes/No>`             |
-| 2^30 (or 2^29 / 2^28) | `<placeholder>`         | `<placeholder>`                    | `<Yes/No>`             |
+| Vector size (n) | C kernel avg. time (`sec`) | x86-64 kernel avg. time (`sec`) | Correct? (C vs x86-64) |
+|-----------------|----------------------------|---------------------------------|------------------------|
+| 2^20            | `0.0010`                   | `0.0009`                        | `Yes`                  |
+| 2^24            | `0.0128`                   | `0.0129`                        | `Yes`                  |
+| 2^28            | `0.1980`                   | `0.1978`                        | `Yes`                  |
 
 #### Short Analysis
 
-`<Placeholder: Discuss the performance of the C vs x86-64 kernels in Debug and Release modes. Possible points: speedup/slowdown of x86-64 relative to C, effect of compiler optimization in Release mode, how execution time scales with n, memory-bandwidth effects at large n, and any anomalies observed.>`
+During the Debug mode, the x86-64 kernel is ~3.4-3.7 times faster than the C kernel at every size (0.0007 vs 0.0026 s at `2^20`, 0.0132 vs 0.0450 s at `2^24`, 0.2016 vs 0.7152 s at `2^28`). Debug mode builds disable optimization, so the C loop keeps sum and i in stack memory. It is then reloaded and stored every iteration. That costs more time per element, unlike the assembly program, which keeps the accumulator in an XMM register.
+
+During the Release mode, with optimization on, the gap between C and x86-64 disappears. They are almost tied (0.0010 vs 0.0009 s, 0.0128 vs 0.0129 s, 0.1980 vs 0.1978 s). The compiler produces essentially the same scalar movss/mulss/addss loop as the assembly code. The Release improved the C kernel by about 3.6 times, while the assembly stayed the same between modes. That is expected since the compiler doesn't touch it. The small differences in time are only run-to-run noise.
+
+With the Vector size increasing, time goes linearly. Each 16x increase in size gives about a 16x increase in time (Release C: 0.0128 → 0.1980 s, a 15.5x increase; Debug assembly: 0.0132 → 0.2016 s, a 15.3x increase). This ties with the O(n) behavior of the program.
 
 ---
 
-### 3.2 Program Output with Correctness Check (C)
+### 3.2 Program Output (Debug Mode)
 
-`<Placeholder: Insert screenshot of the C program output with the correctness check>`
+> `Equal? = Yes` means x86-64 output matches C output
 
-<!-- ![C program output](screenshots/c-output.png) -->
+**2^20 Vector size:**
+
+![C vs x86-64 20 vector Debug program output](screenshots/20-vector-debug-output.png)
+
+**2^24 Vector size:**
+
+![C vs x86-64 24 vector Debug program output](screenshots/24-vector-debug-output.png)
+
+**2^28 Vector size:**
+
+![C vs x86-64 28 vector Debug program output](screenshots/28-vector-debug-output.png)
 
 ---
 
-### 3.3 Program Output with Correctness Check (x86-64)
+### 3.3 Program Output (Release Mode)
 
-`<Placeholder: Insert screenshot of the x86-64 program output, including the correctness check against the C version>`
+> `Equal? = Yes` means x86-64 output matches C output
 
-<!-- ![x86-64 program output](screenshots/x86-64-output.png) -->
+**2^20 Vector size:**
+
+![C vs x86-64 20 vector Release program output](screenshots/20-vector-release-output.png)
+
+**2^24 Vector size:**
+
+![C vs x86-64 24 vector Release program output](screenshots/24-vector-release-output.png)
+
+**2^28 Vector size:**
+
+![C vs x86-64 28 vector Release program output](screenshots/28-vector-release-output.png)
 
 ---
 
 ### 3.4 Demo Videos
 
-Short videos (5-10 mins) showing the source code, compilation, and execution of the C and x86-64 programs.
+The demo videos show the source code, compilation, and execution of the C and x86-64 programs.
 
-| Version | Link |
-|---------|------|
-| C program | `<placeholder: video link>` |
-| x86-64 program | `<placeholder: video link>` |
+![![Demo video](screenshots/thumbnail.png)](https://youtu.be/)
+
+> Click the thumbnail to watch the demo video (opens in YouTube).
 
 ---
 
@@ -178,5 +209,7 @@ To run the program:
 
 ## Authors
 
-* Darryl Matthew Esguerra | S30D
-* Rozette Dominique Policarpio | S30D
+| Name                         | Section |
+|------------------------------|---------|
+| Darryl Matthew Esguerra      | S30D    |
+| Rozette Dominique Policarpio | S30D    |
