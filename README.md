@@ -10,9 +10,9 @@ A dot product kernel implemented in **C** and **x86-64 assembly (NASM)** using s
 2. [Project Specifications](#2-project-specifications)
 3. [Deliverables](#3-deliverables)
    - [3.1 Comparative Execution Time and Analysis](#31-comparative-execution-time-and-short-analysis)
-   - [3.2 Program Output with Correctness Check (C)](#32-program-output-with-correctness-check-c)
-   - [3.3 Program Output with Correctness Check (x86-64)](#33-program-output-with-correctness-check-x86-64)
-   - [3.4 Demo Videos](#34-demo-videos)
+   - [3.2 Program Output (Debug Mode)](#32-program-output-debug-mode)
+   - [3.3 Program Output (Release Mode)](#33-program-output-release-mode)
+   - [3.4 Demo Video](#34-demo-video)
    - [3.5 Visual Studio Project Folder](#35-visual-studio-project-folder)
 
 ---
@@ -184,11 +184,11 @@ With the Vector size increasing, time goes linearly. Each 16x increase in size g
 
 ---
 
-### 3.4 Demo Videos
+### 3.4 Demo Video
 
 The demo videos show the source code, compilation, and execution of the C and x86-64 programs.
 
-![![Demo video](screenshots/thumbnail.png)](https://youtu.be/)
+[Demo video](https://youtu.be/)
 
 > Click the thumbnail to watch the demo video (opens in YouTube).
 
