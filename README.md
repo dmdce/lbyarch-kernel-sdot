@@ -188,7 +188,7 @@ With the Vector size increasing, time goes linearly. Each 16x increase in size g
 
 The demo videos show the source code, compilation, and execution of the C and x86-64 programs.
 
-[Demo video](https://youtu.be/)
+[![Demo video](screenshots/thumb.jpg)](https://youtu.be/D5dadJCe8QE)
 
 > Click the thumbnail to watch the demo video (opens in YouTube).
 
